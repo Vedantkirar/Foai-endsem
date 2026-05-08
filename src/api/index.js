@@ -7,7 +7,7 @@ const hf = HF_TOKEN ? new HfInference(HF_TOKEN) : null;
 
 export const fetchISSPosition = async () => {
   try {
-    const response = await fetch("http://api.open-notify.org/iss-now.json");
+    const response = await fetch("/api/iss-now");
     const data = await response.json();
     return {
       lat: parseFloat(data.iss_position.latitude),
@@ -22,7 +22,7 @@ export const fetchISSPosition = async () => {
 
 export const fetchAstronauts = async () => {
   try {
-    const response = await fetch("http://api.open-notify.org/astros.json");
+    const response = await fetch("/api/astros");
     const data = await response.json();
     return data;
   } catch (error) {
